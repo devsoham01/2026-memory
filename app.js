@@ -62,7 +62,7 @@
   /* -------------------- Crisp Neon-Orange SVG Line Icons -------------------- */
   const PEAK_ICONS = {
     mountain: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M5 36L19 14l8 12 6-8 10 18H5z" stroke="#ff6b1a" stroke-opacity="0.34" stroke-width="4.5" stroke-linejoin="round"/>
         <path d="M5 36L19 14l8 12 6-8 10 18H5z" stroke="#ff9f55" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
         <path d="M14.3 21.5l3.2 2.4 2.4-2.2 2.8 2.2 1.8-1.5" stroke="#ffd2a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -70,7 +70,7 @@
         <path d="M35 4.8v1.6M41.2 11h-1.6M39.4 6.6l-1.1 1.1" stroke="#ffb374" stroke-width="1.3" stroke-linecap="round"/>
       </svg>`,
     beach: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M6 34c3-2.5 6-2.5 9 0s6 2.5 9 0 6-2.5 9 0 6 2.5 9 0" stroke="#ff6b1a" stroke-opacity="0.34" stroke-width="4.2" stroke-linecap="round"/>
         <path d="M6 34c3-2.5 6-2.5 9 0s6 2.5 9 0 6-2.5 9 0 6 2.5 9 0" stroke="#ff9f55" stroke-width="1.9" stroke-linecap="round"/>
         <path d="M9 39c3-2 6-2 9 0s6 2 9 0 6-2 9 0" stroke="#ffbf86" stroke-width="1.6" stroke-linecap="round"/>
@@ -79,7 +79,7 @@
         <path d="M20 16c-4-2-8-1-10 2M20 16c-3-4-7-5-11-3M20 16c4-3 8-2 10 1M20 16c3-4 6-5 9-4" stroke="#ffd2a6" stroke-width="1.6" stroke-linecap="round"/>
       </svg>`,
     music: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M18 33V13l19-4v19" stroke="#ff6b1a" stroke-opacity="0.35" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M18 33V13l19-4v19" stroke="#ff9f55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M18 19l19-4" stroke="#ffd2a6" stroke-width="1.7" stroke-linecap="round"/>
@@ -88,7 +88,7 @@
         <path d="M8 14l1 2.2 2.2.8-2.2.8-1 2.2-1-2.2L4.8 17 7 16.2z" stroke="#ffd2a6" stroke-width="1.1" stroke-linejoin="round"/>
       </svg>`,
     roadtrip: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M8 29l4-10h24l4 10v7H8v-7z" stroke="#ff6b1a" stroke-opacity="0.34" stroke-width="4.5" stroke-linejoin="round"/>
         <path d="M8 29l4-10h24l4 10v7H8v-7z" stroke="#ff9f55" stroke-width="1.9" stroke-linejoin="round"/>
         <path d="M13 27h22M16 19l1.8-4.5h12.4L32 19" stroke="#ffd2a6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -98,7 +98,7 @@
         <path d="M6 42h36" stroke="#ffbf86" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round"/>
       </svg>`,
     trophy: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M15 11h18v10a9 9 0 0 1-18 0V11z" stroke="#ff6b1a" stroke-opacity="0.35" stroke-width="4.5" stroke-linejoin="round"/>
         <path d="M15 11h18v10a9 9 0 0 1-18 0V11z" stroke="#ff9f55" stroke-width="1.9" stroke-linejoin="round"/>
         <path d="M15 14h-4.5a4 4 0 0 0 0 8H15M33 14h4.5a4 4 0 0 1 0 8H33" stroke="#ffb374" stroke-width="1.7" stroke-linecap="round"/>
@@ -106,7 +106,7 @@
         <path d="M24 15.5l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" stroke="#ffe1b8" stroke-width="1.2" stroke-linejoin="round"/>
       </svg>`,
     sparkles: `
-      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
         <path d="M23 7c1.6 8.2 4.8 11.4 13 13-8.2 1.6-11.4 4.8-13 13-1.6-8.2-4.8-11.4-13-13 8.2-1.6 11.4-4.8 13-13z" stroke="#ff6b1a" stroke-opacity="0.36" stroke-width="4.4" stroke-linejoin="round"/>
         <path d="M23 7c1.6 8.2 4.8 11.4 13 13-8.2 1.6-11.4 4.8-13 13-1.6-8.2-4.8-11.4-13-13 8.2-1.6 11.4-4.8 13-13z" stroke="#ff9f55" stroke-width="1.9" stroke-linejoin="round"/>
         <path d="M36.5 28c.8 3.6 2.1 4.9 5.5 5.5-3.4.6-4.7 1.9-5.5 5.5-.8-3.6-2.1-4.9-5.5-5.5 3.4-.6 4.7-1.9 5.5-5.5z" stroke="#ffd2a6" stroke-width="1.5" stroke-linejoin="round"/>
@@ -614,9 +614,9 @@
     const peakText = state.peakMoment || 'My Peak Moment';
     el.cardPeakText.textContent = peakText;
     fitTextSize(el.cardPeakText, peakText, [
-      { max: 13, size: 17.5 },
-      { max: 20, size: 15 },
-      { max: 28, size: 13 },
+      { max: 12, size: 18 },
+      { max: 18, size: 14.5 },
+      { max: 26, size: 13 },
       { max: 99, size: 11.5 },
     ]);
     el.cardPeakIcon.innerHTML = PEAK_ICONS[state.peakCategory] || PEAK_ICONS.sparkles;
@@ -625,19 +625,19 @@
     const wordsText = state.threeWords || 'Wild, Warm, Iconic';
     el.cardWordsText.textContent = wordsText;
     fitTextSize(el.cardWordsText, wordsText, [
-      { max: 18, size: 26 },
-      { max: 26, size: 22 },
-      { max: 35, size: 18.5 },
-      { max: 99, size: 16 },
+      { max: 18, size: 28 },
+      { max: 28, size: 24 },
+      { max: 35, size: 20 },
+      { max: 99, size: 17 },
     ]);
 
     // 4. Song on Repeat
     const songText = state.song || 'Favorite Song';
     el.cardSongText.textContent = songText;
     fitTextSize(el.cardSongText, songText, [
-      { max: 13, size: 17 },
-      { max: 20, size: 14.5 },
-      { max: 28, size: 12.5 },
+      { max: 12, size: 17.5 },
+      { max: 18, size: 14.5 },
+      { max: 26, size: 12.5 },
       { max: 99, size: 11 },
     ]);
 
@@ -645,9 +645,9 @@
     const movieText = state.movie || 'Favorite Watch';
     el.cardMovieText.textContent = movieText;
     fitTextSize(el.cardMovieText, movieText, [
-      { max: 13, size: 17 },
-      { max: 20, size: 14.5 },
-      { max: 28, size: 12.5 },
+      { max: 12, size: 17.5 },
+      { max: 18, size: 14.5 },
+      { max: 26, size: 12.5 },
       { max: 99, size: 11 },
     ]);
 
@@ -656,10 +656,10 @@
     const footerTitle = `2026 Wrapped • ${displayName}`;
     el.cardFooterTitle.textContent = footerTitle;
     fitTextSize(el.cardFooterTitle, footerTitle, [
-      { max: 19, size: 22.5 },
-      { max: 23, size: 20 },
-      { max: 27, size: 17.5 },
-      { max: 99, size: 15.5 },
+      { max: 19, size: 24 },
+      { max: 23, size: 21 },
+      { max: 27, size: 18.5 },
+      { max: 99, size: 16.5 },
     ]);
 
     // 7. Photos
@@ -1131,7 +1131,7 @@
         if (!file) return;
         const slot = Number(input.dataset.slot);
         try {
-          const cropped = await cropImageToPolaroidDataURL(file, 480, 480);
+          const cropped = await cropImageToPolaroidDataURL(file, 456, 500);
           state.photos[slot] = cropped;
           syncPolaroidUI();
           showToast(`Memory #${slot + 1} added! 📸`);
