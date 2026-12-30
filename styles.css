@@ -216,7 +216,7 @@ body {
 
 /* ==================== WELCOME SCREEN ==================== */
 .welcome-card {
-  padding: 28px 22px 24px;
+  padding: 24px 22px 22px;
   text-align: center;
 }
 
@@ -232,7 +232,7 @@ body {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .welcome-hero-icon {
@@ -240,7 +240,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .welcome-year {
@@ -270,7 +270,7 @@ body {
 }
 
 .welcome-title {
-  margin: 0 0 10px;
+  margin: 0 0 16px;
   font-family: var(--font-display);
   font-size: clamp(27px, 7vw, 33px);
   line-height: 1.2;
@@ -281,11 +281,14 @@ body {
 }
 
 .welcome-intro {
-  margin: 0 auto 18px;
+  margin: 0 auto 16px;
+  padding-bottom: 14px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 216, 107, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .welcome-signature {
@@ -293,32 +296,46 @@ body {
   font-family: var(--font-script);
   font-size: 1.35rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   letter-spacing: 0.01em;
 }
 
 .welcome-signature .sig-text {
-  background: linear-gradient(90deg, #ffd86b 0%, #fff2c6 50%, #6cecff 100%);
+  background: linear-gradient(90deg, #ffd86b 0%, #fff2c6 55%, #6cecff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: #ffe28a;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 10px rgba(255, 216, 107, 0.48)) drop-shadow(0 0 14px rgba(87, 232, 255, 0.34));
+  filter: drop-shadow(0 0 8px rgba(255, 216, 107, 0.42));
+}
+
+.welcome-signature .sig-name {
+  display: inline-block;
+  font-size: 1.85rem;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #fff5d1 0%, #ffd86b 52%, #ffae3d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #ffe07d;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 216, 107, 0.85))
+    drop-shadow(0 0 20px rgba(255, 170, 56, 0.55));
 }
 
 .welcome-signature .sig-sparkle {
   display: inline-block;
-  font-size: 1.1rem;
-  filter: drop-shadow(0 0 8px rgba(255, 216, 107, 0.65));
+  font-size: 1.15rem;
+  filter: drop-shadow(0 0 8px rgba(255, 216, 107, 0.7));
 }
 
 .welcome-subtitle {
   margin: 0 auto;
   max-width: 315px;
   font-family: var(--font-ui);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.48;
   color: #d8d4e8;
 }
 
@@ -329,7 +346,7 @@ body {
   justify-content: center;
   gap: 7px;
   padding: 0;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 .welcome-highlights li {
