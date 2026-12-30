@@ -821,21 +821,343 @@ body {
 }
 
 /* ==================== THE 9:16 MEMORY CARD (360×640) ==================== */
+/* Default: Theme 4 — Midnight Neon & Violet */
 .wrapped-card {
-  position: relative;
-  width: 360px;
-  height: 640px;
-  overflow: hidden;
-  transform-origin: top left;
-  background:
+  --card-bg:
     radial-gradient(circle at 20% 18%, rgba(114, 48, 210, 0.42) 0%, transparent 44%),
     radial-gradient(circle at 86% 22%, rgba(236, 72, 153, 0.26) 0%, transparent 42%),
     radial-gradient(circle at 18% 72%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
     radial-gradient(circle at 76% 84%, rgba(168, 85, 247, 0.36) 0%, transparent 46%),
     linear-gradient(170deg, #0b0824 0%, #160e38 44%, #0f0d30 76%, #180c36 100%);
+  --nebula-1: rgba(168, 85, 247, 0.32);
+  --nebula-2: rgba(255, 94, 196, 0.22);
+  --nebula-3: rgba(56, 189, 248, 0.2);
+
+  --calendar-bg: rgba(20, 20, 56, 0.76);
+  --calendar-border: rgba(186, 208, 255, 0.34);
+  --calendar-glow: rgba(103, 232, 249, 0.14);
+  --calendar-head: #dff7ff;
+  --calendar-head-glow: rgba(87, 232, 255, 0.5);
+  --calendar-weekday: rgba(196, 206, 245, 0.78);
+  --calendar-text: rgba(242, 245, 255, 0.88);
+  --calendar-sel-text: #ffffff;
+  --calendar-sel-glow: rgba(255, 56, 92, 0.9);
+
+  --sign-border: #8c5a37;
+  --sign-bg: linear-gradient(180deg, #6b3f24 0%, #522e19 46%, #3f2212 100%);
+  --sign-text: #ffe8a3;
+  --sign-sub: #ffd97d;
+  --sign-glow: rgba(255, 200, 74, 0.85);
+  --sign-glow-2: rgba(255, 152, 48, 0.5);
+
+  --polaroid-bg: linear-gradient(155deg, #fffdf9 0%, #f5effa 100%);
+  --polaroid-border-a: #ff76cb;
+  --polaroid-ring-a: rgba(87, 232, 255, 0.72);
+  --polaroid-glow-a1: rgba(255, 94, 196, 0.55);
+  --polaroid-glow-a2: rgba(87, 232, 255, 0.52);
+  --polaroid-border-b: #66ecff;
+  --polaroid-ring-b: rgba(255, 110, 199, 0.72);
+  --polaroid-glow-b1: rgba(87, 232, 255, 0.52);
+  --polaroid-glow-b2: rgba(255, 94, 196, 0.55);
+  --polaroid-inner-bg: linear-gradient(145deg, #1b153c 0%, #2a1847 100%);
+  --polaroid-chin: #4c3b6d;
+
+  --accent-primary: rgba(162, 244, 255, 0.94);
+  --accent-primary-glow: rgba(87, 232, 255, 0.6);
+  --accent-primary-text: #dffbff;
+  --accent-primary-text-glow: rgba(34, 211, 238, 0.58);
+
+  --accent-secondary: rgba(255, 189, 232, 0.96);
+  --accent-secondary-glow: rgba(255, 94, 196, 0.65);
+  --accent-secondary-text: #ffe4f5;
+  --accent-secondary-text-glow: rgba(236, 72, 153, 0.58);
+
+  --accent-tertiary: rgba(255, 232, 163, 0.96);
+  --accent-tertiary-glow: rgba(255, 216, 107, 0.65);
+  --accent-tertiary-text: #fff3c7;
+  --accent-tertiary-text-glow: rgba(245, 158, 11, 0.55);
+
+  --words-text: #fff2cc;
+  --words-glow-1: rgba(255, 216, 107, 0.95);
+  --words-glow-2: rgba(255, 94, 196, 0.72);
+  --words-glow-3: rgba(255, 94, 196, 0.38);
+
+  --grateful-text: rgba(255, 224, 138, 0.94);
+  --grateful-glow: rgba(255, 204, 88, 0.48);
+
+  --footer-text: #ffffff;
+  --footer-glow-1: rgba(216, 180, 254, 0.98);
+  --footer-glow-2: rgba(168, 85, 247, 0.78);
+  --footer-glow-3: rgba(255, 94, 196, 0.48);
+
+  --pill-bg: rgba(25, 16, 56, 0.88);
+  --pill-border: rgba(255, 216, 107, 0.65);
+  --pill-text: #fff3c7;
+  --pill-glow: rgba(192, 132, 252, 0.45);
+  --pill-inset: rgba(255, 216, 107, 0.16);
+
+  --star-color: #fff6d9;
+  --star-glow: rgba(255, 246, 217, 0.9);
+  --heart-color: #ff7cc6;
+  --heart-glow: rgba(255, 94, 196, 0.9);
+  --placeholder-icon: #57e8ff;
+
+  position: relative;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  transform-origin: top left;
+  background: var(--card-bg);
   color: #ffffff;
   font-family: var(--font-ui);
   user-select: none;
+  transition: background 0.32s ease, color 0.25s ease;
+}
+
+/* Theme 1 — Vintage Film & Nostalgic Gold */
+.wrapped-card[data-theme="vintage"] {
+  --card-bg:
+    radial-gradient(circle at 22% 16%, rgba(196, 138, 62, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(235, 178, 92, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 20% 76%, rgba(138, 88, 42, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 78% 82%, rgba(214, 158, 78, 0.26) 0%, transparent 46%),
+    linear-gradient(168deg, #2d2015 0%, #3b2b1d 45%, #312316 78%, #25190f 100%);
+  --nebula-1: rgba(238, 184, 96, 0.28);
+  --nebula-2: rgba(214, 146, 62, 0.22);
+  --nebula-3: rgba(186, 128, 54, 0.22);
+
+  --calendar-bg: linear-gradient(160deg, #f3e6cb 0%, #e4cfa6 100%);
+  --calendar-border: rgba(120, 84, 44, 0.52);
+  --calendar-glow: rgba(255, 212, 122, 0.26);
+  --calendar-head: #3a2414;
+  --calendar-head-glow: rgba(255, 226, 160, 0.35);
+  --calendar-weekday: #725236;
+  --calendar-text: #462e1b;
+  --calendar-sel-text: #fff8ea;
+  --calendar-sel-glow: rgba(184, 52, 34, 0.75);
+
+  --sign-border: #9a6839;
+  --sign-bg: linear-gradient(180deg, #623c1e 0%, #4b2c15 50%, #39200e 100%);
+  --sign-text: #ffebc0;
+  --sign-sub: #f6cd7d;
+  --sign-glow: rgba(248, 194, 92, 0.85);
+  --sign-glow-2: rgba(212, 134, 48, 0.5);
+
+  --polaroid-bg: linear-gradient(155deg, #fbf1de 0%, #ebd9b8 100%);
+  --polaroid-border-a: #d4a660;
+  --polaroid-ring-a: rgba(255, 222, 152, 0.65);
+  --polaroid-glow-a1: rgba(240, 176, 78, 0.42);
+  --polaroid-glow-a2: rgba(196, 132, 54, 0.35);
+  --polaroid-border-b: #c89752;
+  --polaroid-ring-b: rgba(255, 226, 160, 0.6);
+  --polaroid-glow-b1: rgba(235, 174, 80, 0.42);
+  --polaroid-glow-b2: rgba(184, 122, 48, 0.34);
+  --polaroid-inner-bg: linear-gradient(145deg, #2d2015 0%, #44301f 100%);
+  --polaroid-chin: #5c3f26;
+
+  --accent-primary: rgba(255, 220, 146, 0.96);
+  --accent-primary-glow: rgba(244, 184, 78, 0.58);
+  --accent-primary-text: #fff0c8;
+  --accent-primary-text-glow: rgba(226, 156, 56, 0.58);
+
+  --accent-secondary: rgba(250, 206, 138, 0.96);
+  --accent-secondary-glow: rgba(230, 154, 62, 0.6);
+  --accent-secondary-text: #ffecd0;
+  --accent-secondary-text-glow: rgba(214, 130, 48, 0.55);
+
+  --accent-tertiary: rgba(255, 232, 176, 0.98);
+  --accent-tertiary-glow: rgba(248, 198, 92, 0.62);
+  --accent-tertiary-text: #fff5d8;
+  --accent-tertiary-text-glow: rgba(222, 152, 52, 0.55);
+
+  --words-text: #fff2cc;
+  --words-glow-1: rgba(255, 208, 108, 0.95);
+  --words-glow-2: rgba(214, 136, 46, 0.68);
+  --words-glow-3: rgba(186, 108, 32, 0.36);
+
+  --grateful-text: rgba(255, 228, 168, 0.94);
+  --grateful-glow: rgba(234, 176, 76, 0.45);
+
+  --footer-text: #fff6e0;
+  --footer-glow-1: rgba(255, 214, 128, 0.96);
+  --footer-glow-2: rgba(222, 152, 58, 0.72);
+  --footer-glow-3: rgba(176, 104, 34, 0.42);
+
+  --pill-bg: rgba(46, 30, 16, 0.9);
+  --pill-border: rgba(240, 194, 112, 0.68);
+  --pill-text: #ffefc8;
+  --pill-glow: rgba(232, 172, 74, 0.38);
+  --pill-inset: rgba(255, 220, 146, 0.16);
+
+  --star-color: #ffe8a8;
+  --star-glow: rgba(255, 214, 112, 0.92);
+  --heart-color: #f4a460;
+  --heart-glow: rgba(236, 146, 62, 0.85);
+  --placeholder-icon: #f0b860;
+}
+
+/* Theme 2 — Retro Indie Teal & Amber */
+.wrapped-card[data-theme="teal"] {
+  --card-bg:
+    radial-gradient(circle at 20% 18%, rgba(28, 116, 134, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 84% 24%, rgba(232, 158, 56, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 18% 74%, rgba(22, 148, 156, 0.28) 0%, transparent 46%),
+    radial-gradient(circle at 78% 82%, rgba(214, 136, 48, 0.24) 0%, transparent 46%),
+    linear-gradient(168deg, #0b2029 0%, #112d38 45%, #0e2630 78%, #0a1d24 100%);
+  --nebula-1: rgba(56, 189, 196, 0.28);
+  --nebula-2: rgba(242, 172, 68, 0.22);
+  --nebula-3: rgba(34, 158, 172, 0.24);
+
+  --calendar-bg: linear-gradient(160deg, #efe2c8 0%, #dac59e 100%);
+  --calendar-border: rgba(42, 92, 102, 0.45);
+  --calendar-glow: rgba(94, 224, 224, 0.2);
+  --calendar-head: #10323e;
+  --calendar-head-glow: rgba(88, 206, 214, 0.25);
+  --calendar-weekday: #3d626e;
+  --calendar-text: #163a47;
+  --calendar-sel-text: #fff9ec;
+  --calendar-sel-glow: rgba(218, 76, 46, 0.78);
+
+  --sign-border: #8b5b34;
+  --sign-bg: linear-gradient(180deg, #5d3a20 0%, #462a16 52%, #351f0f 100%);
+  --sign-text: #ffebc2;
+  --sign-sub: #f6c26b;
+  --sign-glow: rgba(246, 184, 78, 0.85);
+  --sign-glow-2: rgba(212, 132, 42, 0.48);
+
+  --polaroid-bg: linear-gradient(155deg, #fcf6e8 0%, #ede0c8 100%);
+  --polaroid-border-a: #53d0da;
+  --polaroid-ring-a: rgba(242, 184, 88, 0.65);
+  --polaroid-glow-a1: rgba(83, 208, 218, 0.46);
+  --polaroid-glow-a2: rgba(242, 172, 68, 0.38);
+  --polaroid-border-b: #e8a84a;
+  --polaroid-ring-b: rgba(83, 208, 218, 0.65);
+  --polaroid-glow-b1: rgba(232, 168, 74, 0.45);
+  --polaroid-glow-b2: rgba(83, 208, 218, 0.4);
+  --polaroid-inner-bg: linear-gradient(145deg, #0d252e 0%, #193b47 100%);
+  --polaroid-chin: #1d4a57;
+
+  --accent-primary: rgba(128, 236, 236, 0.95);
+  --accent-primary-glow: rgba(68, 212, 218, 0.6);
+  --accent-primary-text: #dcffff;
+  --accent-primary-text-glow: rgba(48, 198, 208, 0.56);
+
+  --accent-secondary: rgba(252, 204, 120, 0.96);
+  --accent-secondary-glow: rgba(242, 166, 56, 0.62);
+  --accent-secondary-text: #ffefd0;
+  --accent-secondary-text-glow: rgba(226, 146, 44, 0.55);
+
+  --accent-tertiary: rgba(255, 228, 162, 0.96);
+  --accent-tertiary-glow: rgba(244, 188, 76, 0.62);
+  --accent-tertiary-text: #fff3d4;
+  --accent-tertiary-text-glow: rgba(228, 158, 48, 0.55);
+
+  --words-text: #fff4d6;
+  --words-glow-1: rgba(248, 190, 78, 0.94);
+  --words-glow-2: rgba(64, 210, 218, 0.68);
+  --words-glow-3: rgba(34, 164, 178, 0.36);
+
+  --grateful-text: rgba(248, 224, 168, 0.94);
+  --grateful-glow: rgba(240, 176, 68, 0.45);
+
+  --footer-text: #f6ffff;
+  --footer-glow-1: rgba(102, 228, 232, 0.95);
+  --footer-glow-2: rgba(244, 178, 72, 0.72);
+  --footer-glow-3: rgba(34, 164, 178, 0.42);
+
+  --pill-bg: rgba(12, 34, 42, 0.92);
+  --pill-border: rgba(242, 186, 88, 0.68);
+  --pill-text: #ffefd0;
+  --pill-glow: rgba(72, 214, 220, 0.4);
+  --pill-inset: rgba(242, 186, 88, 0.16);
+
+  --star-color: #ffeec2;
+  --star-glow: rgba(246, 206, 118, 0.9);
+  --heart-color: #6ce5e8;
+  --heart-glow: rgba(68, 212, 218, 0.85);
+  --placeholder-icon: #68dfe6;
+}
+
+/* Theme 3 — Rose Gold & Champagne */
+.wrapped-card[data-theme="rosegold"] {
+  --card-bg:
+    radial-gradient(circle at 22% 16%, rgba(164, 66, 98, 0.38) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(236, 180, 152, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 18% 76%, rgba(142, 48, 78, 0.32) 0%, transparent 46%),
+    radial-gradient(circle at 76% 84%, rgba(224, 158, 148, 0.28) 0%, transparent 46%),
+    linear-gradient(168deg, #281018 0%, #381a24 45%, #2f141e 78%, #240e16 100%);
+  --nebula-1: rgba(236, 164, 168, 0.28);
+  --nebula-2: rgba(246, 204, 168, 0.24);
+  --nebula-3: rgba(196, 92, 122, 0.24);
+
+  --calendar-bg: linear-gradient(155deg, rgba(244, 198, 208, 0.28) 0%, rgba(146, 76, 98, 0.42) 100%);
+  --calendar-border: rgba(242, 194, 178, 0.56);
+  --calendar-glow: rgba(244, 184, 168, 0.22);
+  --calendar-head: #ffede6;
+  --calendar-head-glow: rgba(246, 184, 166, 0.48);
+  --calendar-weekday: rgba(252, 214, 212, 0.8);
+  --calendar-text: rgba(255, 238, 240, 0.92);
+  --calendar-sel-text: #ffffff;
+  --calendar-sel-glow: rgba(236, 86, 118, 0.88);
+
+  --sign-border: #b3786c;
+  --sign-bg: linear-gradient(180deg, #613533 0%, #492425 52%, #37191a 100%);
+  --sign-text: #fff0e2;
+  --sign-sub: #f4c8b2;
+  --sign-glow: rgba(244, 190, 158, 0.86);
+  --sign-glow-2: rgba(214, 134, 122, 0.52);
+
+  --polaroid-bg: linear-gradient(155deg, #fff7f4 0%, #f2dcd9 100%);
+  --polaroid-border-a: #e0a398;
+  --polaroid-ring-a: rgba(252, 224, 198, 0.72);
+  --polaroid-glow-a1: rgba(236, 162, 154, 0.5);
+  --polaroid-glow-a2: rgba(248, 214, 178, 0.42);
+  --polaroid-border-b: #f0c4a8;
+  --polaroid-ring-b: rgba(232, 154, 162, 0.72);
+  --polaroid-glow-b1: rgba(244, 196, 162, 0.48);
+  --polaroid-glow-b2: rgba(224, 140, 156, 0.44);
+  --polaroid-inner-bg: linear-gradient(145deg, #2d131d 0%, #421d2b 100%);
+  --polaroid-chin: #6b3042;
+
+  --accent-primary: rgba(252, 214, 196, 0.96);
+  --accent-primary-glow: rgba(238, 174, 150, 0.6);
+  --accent-primary-text: #ffece2;
+  --accent-primary-text-glow: rgba(226, 148, 132, 0.58);
+
+  --accent-secondary: rgba(252, 192, 208, 0.96);
+  --accent-secondary-glow: rgba(236, 138, 166, 0.6);
+  --accent-secondary-text: #ffe6ee;
+  --accent-secondary-text-glow: rgba(218, 114, 146, 0.55);
+
+  --accent-tertiary: rgba(255, 232, 204, 0.98);
+  --accent-tertiary-glow: rgba(244, 198, 148, 0.62);
+  --accent-tertiary-text: #fff3e2;
+  --accent-tertiary-text-glow: rgba(224, 164, 118, 0.55);
+
+  --words-text: #fff3e4;
+  --words-glow-1: rgba(248, 206, 168, 0.95);
+  --words-glow-2: rgba(228, 134, 156, 0.7);
+  --words-glow-3: rgba(196, 92, 122, 0.36);
+
+  --grateful-text: rgba(255, 224, 202, 0.94);
+  --grateful-glow: rgba(236, 172, 146, 0.45);
+
+  --footer-text: #fff9f5;
+  --footer-glow-1: rgba(248, 202, 180, 0.96);
+  --footer-glow-2: rgba(226, 138, 156, 0.74);
+  --footer-glow-3: rgba(186, 86, 118, 0.44);
+
+  --pill-bg: rgba(46, 18, 28, 0.9);
+  --pill-border: rgba(242, 198, 172, 0.7);
+  --pill-text: #fff0e2;
+  --pill-glow: rgba(236, 158, 156, 0.42);
+  --pill-inset: rgba(248, 214, 192, 0.16);
+
+  --star-color: #fff0de;
+  --star-glow: rgba(252, 214, 178, 0.92);
+  --heart-color: #f4a6b8;
+  --heart-glow: rgba(236, 138, 166, 0.88);
+  --placeholder-icon: #f0b8a8;
 }
 
 .card-bg-layer {
@@ -855,7 +1177,7 @@ body {
   height: 240px;
   top: -60px;
   left: -40px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.32) 0%, rgba(168, 85, 247, 0) 70%);
+  background: radial-gradient(circle, var(--nebula-1) 0%, rgba(0, 0, 0, 0) 70%);
 }
 
 .card-nebula-2 {
@@ -863,7 +1185,7 @@ body {
   height: 220px;
   top: 210px;
   right: -60px;
-  background: radial-gradient(circle, rgba(255, 94, 196, 0.22) 0%, rgba(255, 94, 196, 0) 70%);
+  background: radial-gradient(circle, var(--nebula-2) 0%, rgba(0, 0, 0, 0) 70%);
 }
 
 .card-nebula-3 {
@@ -871,7 +1193,7 @@ body {
   height: 260px;
   bottom: -40px;
   left: 50px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0) 70%);
+  background: radial-gradient(circle, var(--nebula-3) 0%, rgba(0, 0, 0, 0) 70%);
 }
 
 .card-bokeh-layer {
@@ -886,18 +1208,18 @@ body {
 
 .c-star {
   position: absolute;
-  color: #fff6d9;
+  color: var(--star-color);
   font-size: 9px;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(255, 246, 217, 0.9);
+  text-shadow: 0 0 6px var(--star-glow);
 }
 
 .c-heart {
   position: absolute;
-  color: #ff7cc6;
+  color: var(--heart-color);
   font-size: 9px;
   line-height: 1;
-  text-shadow: 0 0 6px rgba(255, 94, 196, 0.9);
+  text-shadow: 0 0 6px var(--heart-glow);
 }
 
 .c-mini-bf {
@@ -915,14 +1237,15 @@ body {
   width: 158px;
   padding: 9px 8px 8px;
   border-radius: 13px;
-  background: rgba(20, 20, 56, 0.76);
-  border: 1px solid rgba(186, 208, 255, 0.34);
+  background: var(--calendar-bg);
+  border: 1px solid var(--calendar-border);
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(103, 232, 249, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    0 0 18px var(--calendar-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transform: rotate(-2deg);
   z-index: 4;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .masking-tape {
@@ -949,9 +1272,10 @@ body {
   font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: #dff7ff;
-  text-shadow: 0 0 8px rgba(87, 232, 255, 0.5);
+  color: var(--calendar-head);
+  text-shadow: 0 0 8px var(--calendar-head-glow);
   margin-bottom: 4px;
+  transition: color 0.28s ease;
 }
 
 .card-cal-weekdays,
@@ -965,8 +1289,9 @@ body {
 .card-cal-weekdays span {
   font-size: 6.8px;
   font-weight: 600;
-  color: rgba(196, 206, 245, 0.78);
+  color: var(--calendar-weekday);
   padding-bottom: 2px;
+  transition: color 0.28s ease;
 }
 
 .cal-cell {
@@ -977,8 +1302,9 @@ body {
   justify-content: center;
   font-size: 7.4px;
   font-weight: 500;
-  color: rgba(242, 245, 255, 0.88);
+  color: var(--calendar-text);
   line-height: 1;
+  transition: color 0.28s ease;
 }
 
 .cal-cell.empty {
@@ -986,9 +1312,9 @@ body {
 }
 
 .cal-cell.selected {
-  color: #ffffff;
+  color: var(--calendar-sel-text);
   font-weight: 700;
-  text-shadow: 0 0 4px rgba(255, 56, 92, 0.9);
+  text-shadow: 0 0 4px var(--calendar-sel-glow);
   z-index: 2;
 }
 
@@ -1048,14 +1374,15 @@ body {
       rgba(25, 12, 4, 0.14) 2px,
       rgba(25, 12, 4, 0.14) 5px
     ),
-    linear-gradient(180deg, #6b3f24 0%, #522e19 46%, #3f2212 100%);
-  border: 2px solid #8c5a37;
+    var(--sign-bg);
+  border: 2px solid var(--sign-border);
   box-shadow:
     0 10px 22px rgba(0, 0, 0, 0.56),
     inset 0 2px 3px rgba(255, 220, 172, 0.25),
     inset 0 -3px 6px rgba(20, 9, 2, 0.55),
-    0 0 18px rgba(255, 198, 92, 0.22);
+    0 0 18px var(--sign-glow-2);
   overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .sign-grain {
@@ -1089,36 +1416,36 @@ body {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.18;
-  color: #ffe8a3;
+  color: var(--sign-text);
   text-shadow:
-    0 0 8px rgba(255, 200, 74, 0.85),
-    0 0 16px rgba(255, 152, 48, 0.5),
+    0 0 8px var(--sign-glow),
+    0 0 16px var(--sign-glow-2),
     0 1px 2px rgba(0, 0, 0, 0.65);
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .sign-sub {
   font-size: 16px;
-  color: #ffd97d;
+  color: var(--sign-sub);
 }
 
-/* ---------- 4 Interactive Neon Polaroid Frames (~26-29% larger) ---------- */
+/* ---------- 4 Interactive Polaroid Frames (~26-29% larger) ---------- */
 .polaroid {
   position: absolute;
   width: 116px;
   height: 144px;
   padding: 5px 5px 2px;
   border-radius: 8px;
-  background: linear-gradient(155deg, #fffdf9 0%, #f5effa 100%);
+  background: var(--polaroid-bg);
   cursor: pointer;
   z-index: 5;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  /* Pink-to-cyan neon glowing border */
-  border: 2px solid #ff76cb;
+  transition: transform 0.22s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid var(--polaroid-border-a);
   box-shadow:
-    0 0 0 1px rgba(87, 232, 255, 0.72),
-    -3px 0 14px rgba(255, 94, 196, 0.55),
-    3px 0 14px rgba(87, 232, 255, 0.52),
-    0 10px 22px rgba(0, 0, 0, 0.58);
+    0 0 0 1px var(--polaroid-ring-a),
+    -3px 0 14px var(--polaroid-glow-a1),
+    3px 0 14px var(--polaroid-glow-a2),
+    0 10px 22px rgba(0, 0, 0, 0.56);
 }
 
 .polaroid:hover {
@@ -1141,24 +1468,24 @@ body {
   right: 6px;
   top: 136px;
   transform: rotate(2.5deg);
-  border-color: #66ecff;
+  border-color: var(--polaroid-border-b);
   box-shadow:
-    0 0 0 1px rgba(255, 110, 199, 0.72),
-    -3px 0 14px rgba(87, 232, 255, 0.52),
-    3px 0 14px rgba(255, 94, 196, 0.55),
-    0 10px 22px rgba(0, 0, 0, 0.58);
+    0 0 0 1px var(--polaroid-ring-b),
+    -3px 0 14px var(--polaroid-glow-b1),
+    3px 0 14px var(--polaroid-glow-b2),
+    0 10px 22px rgba(0, 0, 0, 0.56);
 }
 
 .polaroid-bl {
   left: 6px;
   top: 368px;
   transform: rotate(2.5deg);
-  border-color: #66ecff;
+  border-color: var(--polaroid-border-b);
   box-shadow:
-    0 0 0 1px rgba(255, 110, 199, 0.72),
-    -3px 0 14px rgba(87, 232, 255, 0.52),
-    3px 0 14px rgba(255, 94, 196, 0.55),
-    0 10px 22px rgba(0, 0, 0, 0.58);
+    0 0 0 1px var(--polaroid-ring-b),
+    -3px 0 14px var(--polaroid-glow-b1),
+    3px 0 14px var(--polaroid-glow-b2),
+    0 10px 22px rgba(0, 0, 0, 0.56);
 }
 
 .polaroid-br {
@@ -1173,10 +1500,11 @@ body {
   height: 112px;
   border-radius: 4px;
   overflow: hidden;
-  background: linear-gradient(145deg, #1b153c 0%, #2a1847 100%);
+  background: var(--polaroid-inner-bg);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.3s ease;
 }
 
 .polaroid-photo {
@@ -1193,7 +1521,7 @@ body {
   justify-content: center;
   gap: 5px;
   text-align: center;
-  color: rgba(235, 228, 255, 0.8);
+  color: rgba(245, 240, 255, 0.84);
   font-size: 9.5px;
   font-weight: 500;
   line-height: 1.25;
@@ -1203,8 +1531,9 @@ body {
 .polaroid-placeholder svg {
   width: 24px;
   height: 24px;
-  opacity: 0.88;
-  color: var(--neon-cyan);
+  opacity: 0.9;
+  color: var(--placeholder-icon);
+  transition: color 0.28s ease;
 }
 
 .polaroid-clear {
@@ -1234,8 +1563,9 @@ body {
   font-family: var(--font-script);
   font-size: 10.5px;
   font-weight: 700;
-  color: #4c3b6d;
+  color: var(--polaroid-chin);
   letter-spacing: 0.02em;
+  transition: color 0.28s ease;
 }
 
 /* Push pins & Masking Tape on Polaroids */
@@ -1325,22 +1655,23 @@ body {
   text-transform: uppercase;
   margin-bottom: 3px;
   line-height: 1.15;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .label-cyan {
-  color: rgba(162, 244, 255, 0.94);
-  text-shadow: 0 0 8px rgba(87, 232, 255, 0.6);
+  color: var(--accent-primary);
+  text-shadow: 0 0 8px var(--accent-primary-glow);
 }
 
 .label-gold,
 .label-gold-sm {
-  color: rgba(255, 232, 163, 0.96);
-  text-shadow: 0 0 8px rgba(255, 216, 107, 0.65);
+  color: var(--accent-tertiary);
+  text-shadow: 0 0 8px var(--accent-tertiary-glow);
 }
 
 .label-pink {
-  color: rgba(255, 189, 232, 0.96);
-  text-shadow: 0 0 8px rgba(255, 94, 196, 0.65);
+  color: var(--accent-secondary);
+  text-shadow: 0 0 8px var(--accent-secondary-glow);
 }
 
 .card-script-cyan {
@@ -1348,12 +1679,13 @@ body {
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.12;
-  color: #dffbff;
+  color: var(--accent-primary-text);
   text-shadow:
-    0 0 8px rgba(87, 232, 255, 0.95),
-    0 0 18px rgba(34, 211, 238, 0.58);
+    0 0 8px var(--accent-primary-glow),
+    0 0 18px var(--accent-primary-text-glow);
   max-width: 104px;
   word-break: break-word;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-peak-icon {
@@ -1384,14 +1716,15 @@ body {
   font-family: var(--font-display);
   font-size: 25px;
   line-height: 1.18;
-  color: #fff2cc;
+  color: var(--words-text);
   text-shadow:
-    0 0 10px rgba(255, 216, 107, 0.95),
-    0 0 22px rgba(255, 94, 196, 0.72),
-    0 0 34px rgba(255, 94, 196, 0.38);
+    0 0 10px var(--words-glow-1),
+    0 0 22px var(--words-glow-2),
+    0 0 34px var(--words-glow-3);
   max-width: 340px;
   word-break: break-word;
   padding: 0 4px;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-script-pink {
@@ -1399,12 +1732,13 @@ body {
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.08;
-  color: #ffe4f5;
+  color: var(--accent-secondary-text);
   text-shadow:
-    0 0 8px rgba(255, 94, 196, 0.95),
-    0 0 18px rgba(236, 72, 153, 0.58);
+    0 0 8px var(--accent-secondary-glow),
+    0 0 18px var(--accent-secondary-text-glow);
   max-width: 104px;
   word-break: break-word;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-script-gold {
@@ -1412,12 +1746,13 @@ body {
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.08;
-  color: #fff3c7;
+  color: var(--accent-tertiary-text);
   text-shadow:
-    0 0 8px rgba(255, 216, 107, 0.95),
-    0 0 18px rgba(245, 158, 11, 0.55);
+    0 0 8px var(--accent-tertiary-glow),
+    0 0 18px var(--accent-tertiary-text-glow);
   max-width: 104px;
   word-break: break-word;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-media-icon {
@@ -1447,8 +1782,9 @@ body {
   font-style: italic;
   font-weight: 400;
   line-height: 1.3;
-  color: rgba(255, 224, 138, 0.94);
-  text-shadow: 0 0 8px rgba(255, 204, 88, 0.48);
+  color: var(--grateful-text);
+  text-shadow: 0 0 8px var(--grateful-glow);
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-title-row {
@@ -1458,6 +1794,13 @@ body {
   gap: 6px;
   width: 100%;
   margin-bottom: 9px;
+}
+
+.footer-butterfly-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .footer-butterfly {
@@ -1470,12 +1813,13 @@ body {
   font-family: var(--font-display);
   font-size: 22.5px;
   line-height: 1.22;
-  color: #ffffff;
+  color: var(--footer-text);
   text-shadow:
-    0 0 10px rgba(216, 180, 254, 0.98),
-    0 0 22px rgba(168, 85, 247, 0.78),
-    0 0 32px rgba(255, 94, 196, 0.48);
+    0 0 10px var(--footer-glow-1),
+    0 0 22px var(--footer-glow-2),
+    0 0 32px var(--footer-glow-3);
   white-space: nowrap;
+  transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .card-bottom-pill {
@@ -1484,24 +1828,127 @@ body {
   justify-content: center;
   padding: 6px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(25, 16, 56, 0.88);
-  border: 1.3px solid rgba(255, 216, 107, 0.65);
-  color: #fff3c7;
+  background: var(--pill-bg);
+  border: 1.3px solid var(--pill-border);
+  color: var(--pill-text);
   font-size: 9.4px;
   font-weight: 700;
   letter-spacing: 0.16em;
   box-shadow:
-    0 0 14px rgba(192, 132, 252, 0.45),
-    inset 0 0 8px rgba(255, 216, 107, 0.16);
+    0 0 14px var(--pill-glow),
+    inset 0 0 8px var(--pill-inset);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Export Mode: cleanly hide empty upload placeholders & delete buttons */
+/* Export Mode: cleanly hide empty placeholders & settle theme colors instantly */
+.wrapped-card.is-exporting,
+.wrapped-card.is-exporting * {
+  transition: none !important;
+}
+
 .wrapped-card.is-exporting .export-hide {
   display: none !important;
 }
 
 .wrapped-card.is-exporting .polaroid-inner {
-  background: linear-gradient(145deg, #1b1440 0%, #2a1847 100%);
+  background: var(--polaroid-inner-bg);
+}
+
+/* ==================== 4-THEME LIVE COLOR SWITCHER ==================== */
+.theme-switcher {
+  width: 100%;
+  max-width: 390px;
+  padding: 12px 12px 13px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+}
+
+.theme-switcher-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 9px;
+}
+
+.theme-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 9, 32, 0.62);
+  color: #e9e3ff;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-pill:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-pill:active {
+  transform: scale(0.97);
+}
+
+.theme-pill:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+.theme-pill.active {
+  border-color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.16);
+}
+
+.theme-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.swatch-vintage {
+  background: linear-gradient(135deg, #3b2b1d 0% 50%, #f3c874 50% 100%);
+}
+
+.swatch-teal {
+  background: linear-gradient(135deg, #112d38 0% 48%, #58d7de 48% 76%, #f5b34e 76% 100%);
+}
+
+.swatch-rosegold {
+  background: linear-gradient(135deg, #381a24 0% 48%, #e4a399 48% 76%, #ffe6ce 76% 100%);
+}
+
+.swatch-midnight {
+  background: linear-gradient(135deg, #120b2e 0% 44%, #ff5ec4 44% 72%, #57e8ff 72% 100%);
+}
+
+.theme-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ==================== RESULT ACTION BUTTONS ==================== */

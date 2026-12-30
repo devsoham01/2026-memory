@@ -456,7 +456,7 @@
           <div class="card-center-block card-song-block">
             <div class="card-mini-label label-pink">ON REPEAT</div>
             <div id="cardSongText" class="card-script-pink">Pehla Nasha</div>
-            <div class="card-media-icon" aria-hidden="true">
+            <div id="cardCassetteIcon" class="card-media-icon" aria-hidden="true">
               <!-- Neon Cassette Tape & Music Note SVG -->
               <svg viewBox="0 0 76 34" width="68" height="30" fill="none">
                 <!-- Glow layer -->
@@ -492,7 +492,7 @@
           <div class="card-center-block card-movie-block">
             <div class="card-mini-label label-gold-sm">FAV MOVIE</div>
             <div id="cardMovieText" class="card-script-gold">Pritam Pedro</div>
-            <div class="card-media-icon" aria-hidden="true">
+            <div id="cardTicketIcon" class="card-media-icon" aria-hidden="true">
               <!-- Neon Cinema Ticket SVG -->
               <svg viewBox="0 0 92 32" width="88" height="31" fill="none">
                 <!-- Soft glow -->
@@ -520,35 +520,62 @@
             </p>
 
             <div class="card-title-row">
-              <svg class="footer-butterfly butterfly-l" viewBox="0 0 44 34" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="bfGradL" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#e879f9" stop-opacity="0.88" />
-                    <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.72" />
-                  </linearGradient>
-                </defs>
-                <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradL)" stroke="#f5d0fe" stroke-width="1" />
-                <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradL)" stroke="#cffafe" stroke-width="1" />
-                <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
-              </svg>
+              <div id="cardButterflyL" class="footer-butterfly-wrap" aria-hidden="true">
+                <svg class="footer-butterfly butterfly-l" viewBox="0 0 44 34" fill="none">
+                  <defs>
+                    <linearGradient id="bfGradL" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.72" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradL)" stroke="#f5d0fe" stroke-width="1" />
+                  <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradL)" stroke="#cffafe" stroke-width="1" />
+                  <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </div>
               <div id="cardFooterTitle" class="card-footer-title">2026 Wrapped • You</div>
-              <svg class="footer-butterfly butterfly-r" viewBox="0 0 44 34" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="bfGradR" x1="44" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.88" />
-                    <stop offset="100%" stop-color="#e879f9" stop-opacity="0.72" />
-                  </linearGradient>
-                </defs>
-                <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradR)" stroke="#cffafe" stroke-width="1" />
-                <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradR)" stroke="#f5d0fe" stroke-width="1" />
-                <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
-              </svg>
+              <div id="cardButterflyR" class="footer-butterfly-wrap" aria-hidden="true">
+                <svg class="footer-butterfly butterfly-r" viewBox="0 0 44 34" fill="none">
+                  <defs>
+                    <linearGradient id="bfGradR" x1="44" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#e879f9" stop-opacity="0.72" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradR)" stroke="#cffafe" stroke-width="1" />
+                  <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradR)" stroke="#f5d0fe" stroke-width="1" />
+                  <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </div>
             </div>
 
             <div class="card-bottom-pill">
               GOODBYE 2026 • HELLO 2027
             </div>
           </footer>
+        </div>
+      </div>
+
+      <!-- 4-Theme Live Color Switcher -->
+      <div class="theme-switcher glass-panel" role="radiogroup" aria-label="Choose card color theme">
+        <div class="theme-switcher-label">Card Theme</div>
+        <div class="theme-pills">
+          <button type="button" class="theme-pill" data-theme-btn="vintage" role="radio" aria-checked="false">
+            <span class="theme-swatch swatch-vintage" aria-hidden="true"></span>
+            <span class="theme-name">Vintage Film</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="teal" role="radio" aria-checked="false">
+            <span class="theme-swatch swatch-teal" aria-hidden="true"></span>
+            <span class="theme-name">Retro Teal</span>
+          </button>
+          <button type="button" class="theme-pill" data-theme-btn="rosegold" role="radio" aria-checked="false">
+            <span class="theme-swatch swatch-rosegold" aria-hidden="true"></span>
+            <span class="theme-name">Rose Gold</span>
+          </button>
+          <button type="button" class="theme-pill active" data-theme-btn="midnight" role="radio" aria-checked="true">
+            <span class="theme-swatch swatch-midnight" aria-hidden="true"></span>
+            <span class="theme-name">Midnight Neon</span>
+          </button>
         </div>
       </div>
 
