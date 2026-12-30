@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b0820" />
+  <meta
+    name="description"
+    content="Create and share your personalized 2026 Wrapped &amp; Hello 2027 vertical memory card with Polaroid photos, neon icons, and a 2026 calendar."
+  />
+  <title>2026 Wrapped &amp; Hello 2027 — Memory Card Generator</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120b2e'/%3E%3Cpath d='M32 10l5.5 16.5L54 32l-16.5 5.5L32 54l-5.5-16.5L10 32l16.5-5.5z' fill='%23ffd86b'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Pacifico & Dancing Script (cursive), Poppins (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+    <div class="ambient-glow ambient-glow-3"></div>
+    <div id="ambientParticles" class="ambient-particles"></div>
+  </div>
+
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section id="welcomeScreen" class="screen screen-active" aria-labelledby="welcomeTitle">
+      <div class="welcome-card glass-panel">
+        <div class="welcome-badge">
+          <span class="sparkle-dot" aria-hidden="true">✦</span>
+          <span>2026 → 2027 EDITION</span>
+        </div>
+
+        <div class="welcome-hero-icon" aria-hidden="true">
+          <svg class="hero-butterfly hero-butterfly-left" viewBox="0 0 64 48" fill="none">
+            <defs>
+              <linearGradient id="wbGrad1" x1="0" y1="0" x2="64" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#c084fc" stop-opacity="0.9" />
+                <stop offset="55%" stop-color="#60efff" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#ff6ec7" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+            <path d="M31 24C22 7 4 4 4 17c0 9 11 12 20 11-11 2-17 12-10 17 6 4 15-4 17-21z" fill="url(#wbGrad1)" stroke="#f5d0fe" stroke-width="1.2" />
+            <path d="M33 24C42 7 60 4 60 17c0 9-11 12-20 11 11 2 17 12 10 17-6 4-15-4-17-21z" fill="url(#wbGrad1)" stroke="#cffafe" stroke-width="1.2" />
+            <path d="M32 14v22" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M31 14c-2-5-5-7-8-8M33 14c2-5 5-7 8-8" stroke="#f5d0fe" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+          <span class="welcome-year">2026</span>
+          <svg class="hero-butterfly hero-butterfly-right" viewBox="0 0 64 48" fill="none">
+            <path d="M31 24C22 7 4 4 4 17c0 9 11 12 20 11-11 2-17 12-10 17 6 4 15-4 17-21z" fill="url(#wbGrad1)" stroke="#cffafe" stroke-width="1.2" />
+            <path d="M33 24C42 7 60 4 60 17c0 9-11 12-20 11 11 2 17 12 10 17-6 4-15-4-17-21z" fill="url(#wbGrad1)" stroke="#f5d0fe" stroke-width="1.2" />
+            <path d="M32 14v22" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M31 14c-2-5-5-7-8-8M33 14c2-5 5-7 8-8" stroke="#cffafe" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 id="welcomeTitle" class="welcome-title">
+          A 2027 Gift Awaits You!
+        </h1>
+        <p class="welcome-subtitle">
+          Answer 6 quick questions about your 2026 to unlock your personalized recap card.
+        </p>
+
+        <ul class="welcome-highlights" aria-label="Card features">
+          <li><span class="hl-icon">📅</span> 2026 Heart Calendar</li>
+          <li><span class="hl-icon">📸</span> 4 Polaroid Photos</li>
+          <li><span class="hl-icon">✨</span> HD Story Export</li>
+        </ul>
+
+        <button id="startQuizBtn" type="button" class="btn btn-primary btn-glow">
+          <span>Unlock My 2026 Wrapped</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="welcome-footnote">
+          100% private &amp; instant • Photos stay right on your device
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: 6-STEP QUIZ ==================== -->
+    <section id="quizScreen" class="screen" aria-label="2026 Wrapped Quiz">
+      <div class="quiz-card glass-panel">
+        <div class="quiz-header">
+          <button id="quizBackTopBtn" type="button" class="icon-btn" aria-label="Previous step">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <div class="quiz-step-label" id="stepCounter">Question 1 of 6</div>
+          <span class="quiz-header-spacer" aria-hidden="true"></span>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" id="quizProgressBar">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="quizStepDots" class="step-dots" aria-hidden="true">
+          <span class="step-dot active"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+          <span class="step-dot"></span>
+        </div>
+
+        <form id="quizForm" novalidate>
+          <!-- STEP 1: Name -->
+          <div class="quiz-step active" data-step="0">
+            <span class="step-emoji" aria-hidden="true">💫</span>
+            <h2 class="step-title">Your First Name / Nickname</h2>
+            <p class="step-desc">This will glow on the footer of your personal 2026 Wrapped card.</p>
+
+            <div class="field-wrap">
+              <input
+                id="firstNameInput"
+                name="firstName"
+                type="text"
+                class="text-input"
+                maxlength="12"
+                autocomplete="given-name"
+                placeholder="Enter your first name or short nickname"
+                aria-describedby="nameHint nameError"
+              />
+              <div class="field-meta">
+                <span id="nameHint" class="field-hint">Max 12 characters</span>
+                <span id="nameCount" class="char-count">0/12</span>
+              </div>
+              <p id="nameError" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- STEP 2: Most Memorable Date of 2026 -->
+          <div class="quiz-step" data-step="1">
+            <span class="step-emoji" aria-hidden="true">❤️</span>
+            <h2 class="step-title">Most Memorable Date of 2026</h2>
+            <p class="step-desc">Pick the day we'll circle with a glowing red neon heart.</p>
+
+            <div class="date-controls">
+              <div class="select-group">
+                <label for="monthSelect" class="field-label">Month</label>
+                <select id="monthSelect" class="select-input"></select>
+              </div>
+              <div class="select-group">
+                <label for="daySelect" class="field-label">Date</label>
+                <select id="daySelect" class="select-input"></select>
+              </div>
+            </div>
+
+            <div class="mini-cal-picker" aria-label="2026 Calendar Picker">
+              <div class="mini-cal-picker-head">
+                <span id="pickerMonthLabel">DECEMBER 2026</span>
+                <span id="selectedDateBadge" class="date-pill">Dec 18, 2026</span>
+              </div>
+              <div class="mini-cal-weekdays">
+                <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+              <div id="pickerCalendarGrid" class="mini-cal-grid"></div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Peak Moment of 2026 -->
+          <div class="quiz-step" data-step="2">
+            <span class="step-emoji" aria-hidden="true">⛰️</span>
+            <h2 class="step-title">Peak Moment of 2026</h2>
+            <p class="step-desc">A place, event, or highlight that defined your year.</p>
+
+            <div class="field-wrap">
+              <input
+                id="peakMomentInput"
+                name="peakMoment"
+                type="text"
+                class="text-input"
+                maxlength="34"
+                placeholder="e.g., Susunia Hilltop"
+                aria-describedby="peakError"
+              />
+              <div class="field-meta">
+                <span id="iconMatchStatus" class="field-hint">Auto-picks an icon as you type</span>
+                <span id="peakCount" class="char-count">0/34</span>
+              </div>
+              <p id="peakError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="icon-pill-bar" role="radiogroup" aria-label="Peak moment category icon">
+              <button type="button" class="icon-pill" data-category="mountain" role="radio" aria-checked="false">
+                <span class="pill-ico" aria-hidden="true">🏔️</span>
+                <span>Mountain</span>
+              </button>
+              <button type="button" class="icon-pill" data-category="beach" role="radio" aria-checked="false">
+                <span class="pill-ico" aria-hidden="true">🏖️</span>
+                <span>Beach</span>
+              </button>
+              <button type="button" class="icon-pill" data-category="music" role="radio" aria-checked="false">
+                <span class="pill-ico" aria-hidden="true">🎵</span>
+                <span>Concert/Music</span>
+              </button>
+              <button type="button" class="icon-pill" data-category="roadtrip" role="radio" aria-checked="false">
+                <span class="pill-ico" aria-hidden="true">🚗</span>
+                <span>Roadtrip/Friends</span>
+              </button>
+              <button type="button" class="icon-pill" data-category="trophy" role="radio" aria-checked="false">
+                <span class="pill-ico" aria-hidden="true">🏆</span>
+                <span>Achievement</span>
+              </button>
+              <button type="button" class="icon-pill active" data-category="sparkles" role="radio" aria-checked="true">
+                <span class="pill-ico" aria-hidden="true">✨</span>
+                <span>Celebration</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: 2026 in 3 Words -->
+          <div class="quiz-step" data-step="3">
+            <span class="step-emoji" aria-hidden="true">✨</span>
+            <h2 class="step-title">2026 in 3 Words</h2>
+            <p class="step-desc">Sum up the vibe of your year in the centerpiece headline.</p>
+
+            <div class="field-wrap">
+              <input
+                id="threeWordsInput"
+                name="threeWords"
+                type="text"
+                class="text-input"
+                maxlength="42"
+                placeholder="e.g., Chaotic, Fun, Unforgettable"
+                aria-describedby="wordsError"
+              />
+              <div class="field-meta">
+                <span class="field-hint">Tip: separate with commas</span>
+                <span id="wordsCount" class="char-count">0/42</span>
+              </div>
+              <p id="wordsError" class="field-error" role="alert" hidden></p>
+            </div>
+
+            <div class="quick-chips" aria-label="Inspiration suggestions">
+              <button type="button" class="quick-chip" data-fill="Chaotic, Fun, Unforgettable">Chaotic, Fun, Unforgettable</button>
+              <button type="button" class="quick-chip" data-fill="Growth, Peace, Magic">Growth, Peace, Magic</button>
+              <button type="button" class="quick-chip" data-fill="Wild, Blessed, Iconic">Wild, Blessed, Iconic</button>
+            </div>
+          </div>
+
+          <!-- STEP 5: Song on Repeat -->
+          <div class="quiz-step" data-step="4">
+            <span class="step-emoji" aria-hidden="true">🎧</span>
+            <h2 class="step-title">Song on Repeat</h2>
+            <p class="step-desc">The soundtrack that played in your head all year.</p>
+
+            <div class="field-wrap">
+              <input
+                id="songInput"
+                name="song"
+                type="text"
+                class="text-input"
+                maxlength="34"
+                placeholder="e.g., Pehla Nasha"
+                aria-describedby="songError"
+              />
+              <div class="field-meta">
+                <span class="field-hint">Appears with a neon cassette icon</span>
+                <span id="songCount" class="char-count">0/34</span>
+              </div>
+              <p id="songError" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- STEP 6: Favorite Movie / Series -->
+          <div class="quiz-step" data-step="5">
+            <span class="step-emoji" aria-hidden="true">🎟️</span>
+            <h2 class="step-title">Favorite Movie / Series</h2>
+            <p class="step-desc">The watch that stole your heart in 2026.</p>
+
+            <div class="field-wrap">
+              <input
+                id="movieInput"
+                name="movie"
+                type="text"
+                class="text-input"
+                maxlength="34"
+                placeholder="e.g., Pritam Pedro"
+                aria-describedby="movieError"
+              />
+              <div class="field-meta">
+                <span class="field-hint">Appears with a neon CINEMA ticket</span>
+                <span id="movieCount" class="char-count">0/34</span>
+              </div>
+              <p id="movieError" class="field-error" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <!-- Navigation Buttons -->
+          <div class="quiz-actions">
+            <button id="prevStepBtn" type="button" class="btn btn-secondary">
+              Back
+            </button>
+            <button id="nextStepBtn" type="button" class="btn btn-primary btn-glow">
+              Next Step
+            </button>
+            <button id="generateCardBtn" type="submit" class="btn btn-primary btn-generate" hidden>
+              Generate My 2026 Wrapped Card ✨
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: GENERATED 9:16 CARD ==================== -->
+    <section id="resultScreen" class="screen" aria-label="Your 2026 Wrapped Memory Card">
+      <div class="result-top-bar">
+        <div id="sharedBanner" class="shared-banner" hidden>
+          Viewing a shared 2026 Wrapped card ✨
+        </div>
+        <p id="photoHelperText" class="photo-helper">
+          Tap any Polaroid frame to add your 2026 photos <span id="photoCounterBadge">(0/4)</span>
+        </p>
+      </div>
+
+      <!-- Hidden file inputs for each Polaroid -->
+      <input type="file" id="photoInput0" accept="image/*" class="sr-only" data-slot="0" />
+      <input type="file" id="photoInput1" accept="image/*" class="sr-only" data-slot="1" />
+      <input type="file" id="photoInput2" accept="image/*" class="sr-only" data-slot="2" />
+      <input type="file" id="photoInput3" accept="image/*" class="sr-only" data-slot="3" />
+
+      <!-- Responsive scaler container around locked 360x640 9:16 stage -->
+      <div id="cardViewport" class="card-viewport">
+        <div id="wrappedCard" class="wrapped-card" role="img" aria-label="Personalized 2026 Wrapped 9:16 Memory Card">
+          <!-- Card Ambient Midnight-Purple/Navy Background -->
+          <div class="card-bg-layer" aria-hidden="true">
+            <div class="card-nebula card-nebula-1"></div>
+            <div class="card-nebula card-nebula-2"></div>
+            <div class="card-nebula card-nebula-3"></div>
+            <div id="cardBokehLayer" class="card-bokeh-layer"></div>
+          </div>
+
+          <!-- Top-Left Widget: Dynamic 2026 Calendar -->
+          <div class="card-calendar" aria-label="2026 calendar highlight">
+            <div class="masking-tape tape-calendar" aria-hidden="true"></div>
+            <div id="cardCalMonth" class="card-cal-month">DECEMBER 2026</div>
+            <div class="card-cal-weekdays">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <div id="cardCalGrid" class="card-cal-grid"></div>
+          </div>
+
+          <!-- Top-Right Widget: Rustic Wooden Hanging Signboard -->
+          <div class="card-signboard-wrap" aria-label="Good Vibes Only Stay Iconic">
+            <div class="sign-nail" aria-hidden="true"></div>
+            <svg class="sign-ropes" viewBox="0 0 156 32" fill="none" aria-hidden="true">
+              <line x1="78" y1="2" x2="26" y2="30" stroke="#c89b6e" stroke-width="2" stroke-linecap="round" />
+              <line x1="78" y1="2" x2="26" y2="30" stroke="#f5d9b5" stroke-width="0.6" stroke-dasharray="3 3" stroke-linecap="round" />
+              <line x1="78" y1="2" x2="130" y2="30" stroke="#c89b6e" stroke-width="2" stroke-linecap="round" />
+              <line x1="78" y1="2" x2="130" y2="30" stroke="#f5d9b5" stroke-width="0.6" stroke-dasharray="3 3" stroke-linecap="round" />
+            </svg>
+            <div class="wooden-sign">
+              <span class="sign-ring sign-ring-l" aria-hidden="true"></span>
+              <span class="sign-ring sign-ring-r" aria-hidden="true"></span>
+              <span class="sign-grain" aria-hidden="true"></span>
+              <p class="sign-text">
+                Good Vibes Only<br />
+                <span class="sign-sub">• Stay Iconic •</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Interactive Polaroid Frames -->
+          <!-- Top-Left Polaroid (#1) -->
+          <div class="polaroid polaroid-tl" data-slot="0" role="button" tabindex="0" aria-label="Upload photo 1">
+            <div class="push-pin pin-pink" aria-hidden="true"></div>
+            <div class="polaroid-inner">
+              <img id="polaroidImg0" class="polaroid-photo" alt="2026 memory photo 1" hidden />
+              <div class="polaroid-placeholder export-hide" id="polaroidPlaceholder0">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <span>Tap to add<br />photo</span>
+              </div>
+              <button type="button" class="polaroid-clear export-hide" data-clear="0" aria-label="Remove photo 1" hidden>×</button>
+            </div>
+            <div class="polaroid-chin">♡ memory 01</div>
+          </div>
+
+          <!-- Top-Right Polaroid (#2) -->
+          <div class="polaroid polaroid-tr" data-slot="1" role="button" tabindex="0" aria-label="Upload photo 2">
+            <div class="masking-tape tape-polaroid-tr" aria-hidden="true"></div>
+            <div class="polaroid-inner">
+              <img id="polaroidImg1" class="polaroid-photo" alt="2026 memory photo 2" hidden />
+              <div class="polaroid-placeholder export-hide" id="polaroidPlaceholder1">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <span>Tap to add<br />photo</span>
+              </div>
+              <button type="button" class="polaroid-clear export-hide" data-clear="1" aria-label="Remove photo 2" hidden>×</button>
+            </div>
+            <div class="polaroid-chin">✦ vibe 02</div>
+          </div>
+
+          <!-- Bottom-Left Polaroid (#3) -->
+          <div class="polaroid polaroid-bl" data-slot="2" role="button" tabindex="0" aria-label="Upload photo 3">
+            <div class="masking-tape tape-polaroid-bl" aria-hidden="true"></div>
+            <div class="polaroid-inner">
+              <img id="polaroidImg2" class="polaroid-photo" alt="2026 memory photo 3" hidden />
+              <div class="polaroid-placeholder export-hide" id="polaroidPlaceholder2">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <span>Tap to add<br />photo</span>
+              </div>
+              <button type="button" class="polaroid-clear export-hide" data-clear="2" aria-label="Remove photo 3" hidden>×</button>
+            </div>
+            <div class="polaroid-chin">∞ joy 03</div>
+          </div>
+
+          <!-- Bottom-Right Polaroid (#4) -->
+          <div class="polaroid polaroid-br" data-slot="3" role="button" tabindex="0" aria-label="Upload photo 4">
+            <div class="push-pin pin-cyan" aria-hidden="true"></div>
+            <div class="polaroid-inner">
+              <img id="polaroidImg3" class="polaroid-photo" alt="2026 memory photo 4" hidden />
+              <div class="polaroid-placeholder export-hide" id="polaroidPlaceholder3">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+                <span>Tap to add<br />photo</span>
+              </div>
+              <button type="button" class="polaroid-clear export-hide" data-clear="3" aria-label="Remove photo 4" hidden>×</button>
+            </div>
+            <div class="polaroid-chin">★ epic 04</div>
+          </div>
+
+          <!-- Center Typography Section: PEAK MOMENT -->
+          <div class="card-center-block card-peak-block">
+            <div class="card-mini-label label-cyan">PEAK MOMENT</div>
+            <div id="cardPeakText" class="card-script-cyan">Susunia Hilltop</div>
+            <div id="cardPeakIcon" class="card-peak-icon" aria-hidden="true"></div>
+          </div>
+
+          <!-- Center Focal Band: 2026 IN 3 WORDS -->
+          <div class="card-words-band">
+            <div class="card-mini-label label-gold">✦ 2026 IN 3 WORDS ✦</div>
+            <div id="cardWordsText" class="card-words-script">Chaotic, Fun, Unforgettable</div>
+          </div>
+
+          <!-- Center Lower Section: ON REPEAT -->
+          <div class="card-center-block card-song-block">
+            <div class="card-mini-label label-pink">ON REPEAT</div>
+            <div id="cardSongText" class="card-script-pink">Pehla Nasha</div>
+            <div class="card-media-icon" aria-hidden="true">
+              <!-- Neon Cassette Tape & Music Note SVG -->
+              <svg viewBox="0 0 76 34" width="60" height="27" fill="none">
+                <!-- Glow layer -->
+                <rect x="4" y="6" width="50" height="25" rx="4" stroke="#ff3d9a" stroke-opacity="0.35" stroke-width="4" />
+                <!-- Main cassette outline -->
+                <rect x="4" y="6" width="50" height="25" rx="3.5" fill="rgba(48, 8, 42, 0.55)" stroke="#ff7ec3" stroke-width="1.5" />
+                <rect x="9" y="10" width="40" height="11" rx="1.8" stroke="#ffb6dc" stroke-width="1.1" />
+                <!-- Tape window -->
+                <circle cx="20" cy="15.5" r="3.4" stroke="#ff7ec3" stroke-width="1.3" />
+                <circle cx="20" cy="15.5" r="1.2" fill="#ffd6ec" />
+                <circle cx="38" cy="15.5" r="3.4" stroke="#ff7ec3" stroke-width="1.3" />
+                <circle cx="38" cy="15.5" r="1.2" fill="#ffd6ec" />
+                <line x1="23.4" y1="15.5" x2="34.6" y2="15.5" stroke="#ff9ed2" stroke-width="1" />
+                <!-- Bottom notch -->
+                <path d="M16 31l2.8-5.5h20.4L42 31" stroke="#ff7ec3" stroke-width="1.2" stroke-linejoin="round" />
+                <circle cx="22.5" cy="28.6" r="1" fill="#ffc7e5" />
+                <circle cx="35.5" cy="28.6" r="1" fill="#ffc7e5" />
+                <!-- Corner screws -->
+                <circle cx="7.5" cy="9.5" r="0.8" fill="#ffb6dc" />
+                <circle cx="50.5" cy="9.5" r="0.8" fill="#ffb6dc" />
+                <circle cx="7.5" cy="27.5" r="0.8" fill="#ffb6dc" />
+                <circle cx="50.5" cy="27.5" r="0.8" fill="#ffb6dc" />
+                <!-- Music note floating right -->
+                <path d="M62 21V6l10-3v14" stroke="#ff8dd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M62 11l10-3" stroke="#ff8dd0" stroke-width="1.3" stroke-linecap="round" />
+                <ellipse cx="59.5" cy="21.5" rx="3" ry="2.2" transform="rotate(-18 59.5 21.5)" fill="#ffc7e5" stroke="#ff5ea8" stroke-width="1" />
+                <ellipse cx="69.5" cy="17.5" rx="3" ry="2.2" transform="rotate(-18 69.5 17.5)" fill="#ffc7e5" stroke="#ff5ea8" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Center Bottom Section: FAV MOVIE -->
+          <div class="card-center-block card-movie-block">
+            <div class="card-mini-label label-gold-sm">FAV MOVIE</div>
+            <div id="cardMovieText" class="card-script-gold">Pritam Pedro</div>
+            <div class="card-media-icon" aria-hidden="true">
+              <!-- Neon Cinema Ticket SVG -->
+              <svg viewBox="0 0 92 32" width="78" height="27" fill="none">
+                <!-- Soft glow -->
+                <path d="M5 4h82v7.5a4.5 4.5 0 0 0 0 9V28H5v-7.5a4.5 4.5 0 0 0 0-9V4z" stroke="#ffc845" stroke-opacity="0.32" stroke-width="4" />
+                <!-- Ticket silhouette with notches -->
+                <path d="M5 4h82v7.5a4.5 4.5 0 0 0 0 9V28H5v-7.5a4.5 4.5 0 0 0 0-9V4z" fill="rgba(56, 36, 8, 0.52)" stroke="#ffd86b" stroke-width="1.5" stroke-linejoin="round" />
+                <!-- Perforated inner borders -->
+                <line x1="17" y1="7" x2="17" y2="25" stroke="#ffdf8a" stroke-width="1" stroke-dasharray="2.5 2.5" />
+                <line x1="75" y1="7" x2="75" y2="25" stroke="#ffdf8a" stroke-width="1" stroke-dasharray="2.5 2.5" />
+                <rect x="20" y="7.5" width="52" height="17" rx="1.5" stroke="#ffe59e" stroke-opacity="0.55" stroke-width="0.9" />
+                <!-- Stars left & right -->
+                <path d="M11 13.5l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.2z" fill="#ffe59e" />
+                <path d="M81 13.5l.8 1.7 1.8.2-1.3 1.3.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.3 1.8-.2z" fill="#ffe59e" />
+                <!-- Crisp readable CINEMA text -->
+                <text x="46" y="19.6" text-anchor="middle" fill="#fff2c2" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" letter-spacing="1.6">CINEMA</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Footer Section -->
+          <footer class="card-footer">
+            <p class="card-grateful">
+              Grateful to God and 2026 for all the<br />
+              memories &amp; good times
+            </p>
+
+            <div class="card-title-row">
+              <svg class="footer-butterfly butterfly-l" viewBox="0 0 44 34" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bfGradL" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e879f9" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.72" />
+                  </linearGradient>
+                </defs>
+                <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradL)" stroke="#f5d0fe" stroke-width="1" />
+                <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradL)" stroke="#cffafe" stroke-width="1" />
+                <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+              <div id="cardFooterTitle" class="card-footer-title">2026 Wrapped • You</div>
+              <svg class="footer-butterfly butterfly-r" viewBox="0 0 44 34" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bfGradR" x1="44" y1="0" x2="0" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.88" />
+                    <stop offset="100%" stop-color="#e879f9" stop-opacity="0.72" />
+                  </linearGradient>
+                </defs>
+                <path d="M21 17C15 5 3 3 3 12c0 6 7 8 13 8-7 2-11 8-6 11 4 3 10-3 11-14z" fill="url(#bfGradR)" stroke="#cffafe" stroke-width="1" />
+                <path d="M23 17C29 5 41 3 41 12c0 6-7 8-13 8 7 2 11 8 6 11-4 3-10-3-11-14z" fill="url(#bfGradR)" stroke="#f5d0fe" stroke-width="1" />
+                <path d="M22 10v16" stroke="#fff" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <div class="card-bottom-pill">
+              GOODBYE 2026 • HELLO 2027
+            </div>
+          </footer>
+        </div>
+      </div>
+
+      <!-- Action Buttons Below Card -->
+      <div class="result-actions">
+        <button id="downloadBtn" type="button" class="btn btn-primary btn-download">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download HD Card (PNG)</span>
+        </button>
+
+        <button id="shareBtn" type="button" class="btn btn-share">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+          </svg>
+          <span>Share to WhatsApp / Instagram</span>
+        </button>
+
+        <div class="result-sub-actions">
+          <button id="editAnswersBtn" type="button" class="btn btn-ghost">
+            Edit Answers
+          </button>
+          <button id="createOwnBtn" type="button" class="btn btn-viral">
+            Create Your Own 2027 Card
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share Fallback Modal -->
+  <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" hidden>
+    <div class="modal-sheet glass-panel">
+      <div class="modal-header">
+        <h3 id="shareModalTitle">Share Your 2026 Wrapped</h3>
+        <button id="closeShareModal" type="button" class="icon-btn" aria-label="Close share dialog">×</button>
+      </div>
+      <p class="modal-desc">
+        Direct image sharing isn't available in this browser. Download your HD PNG and post it straight to WhatsApp Status or Instagram Story!
+      </p>
+      <div class="modal-steps">
+        <div class="modal-step"><span>1</span><div>Tap <strong>Download HD Card (PNG)</strong> below to save at 1080×1920.</div></div>
+        <div class="modal-step"><span>2</span><div>Open <strong>WhatsApp Status</strong> or <strong>Instagram Story</strong> and pick the saved image.</div></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalDownloadBtn" type="button" class="btn btn-primary btn-download">
+          Download HD Card (PNG)
+        </button>
+        <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          Share Link on WhatsApp
+        </a>
+        <button id="copyLinkBtn" type="button" class="btn btn-secondary">
+          Copy Shareable Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Bundled html2canvas for crisp client-side 3x PNG export -->
+  <script src="./vendor/html2canvas.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
