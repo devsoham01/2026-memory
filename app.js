@@ -908,42 +908,224 @@
     el.wrappedCard.style.transform = `scale(${scale})`;
   }
 
-  /* -------------------- Polaroid Upload & Center-Cover Cropping -------------------- */
-  function cropImageToPolaroidDataURL(file, outW = 480, outH = 480) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('Could not read file'));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('Invalid image file'));
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = outW;
-          canvas.height = outH;
-          const ctx = canvas.getContext('2d');
+  /* -------------------- High-Definition Smart Photo Scaling -------------------- */
+  const MAX_PHOTO_EDGE = 1500;
+  const POLAROID_JPEG_QUALITY = 0.94;
+  const EXPORT_CROP_W = 612; // 2x density over 306px Polaroid inner width at 1080x1920
+  const EXPORT_CROP_H = 672; // 2x density over 336px Polaroid inner height at 1080x1920
+  const SUPPORTED_IMG_EXT = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
 
-          const srcRatio = img.naturalWidth / img.naturalHeight;
-          const dstRatio = outW / outH;
-          let sx = 0;
-          let sy = 0;
-          let sWidth = img.naturalWidth;
-          let sHeight = img.naturalHeight;
+  function isLikelyImageFile(file) {
+    if (!file) return false;
+    if (file.type && file.type.startsWith('image/')) return true;
+    if (!file.type && SUPPORTED_IMG_EXT.test(file.name || '')) return true;
+    return false;
+  }
 
-          if (srcRatio > dstRatio) {
-            sWidth = img.naturalHeight * dstRatio;
-            sx = (img.naturalWidth - sWidth) / 2;
-          } else {
-            sHeight = img.naturalWidth / dstRatio;
-            sy = (img.naturalHeight - sHeight) / 2;
-          }
+  function revokePhotoUrl(slot) {
+    const existing = state.photos[slot];
+    if (existing && typeof existing === 'string' && existing.startsWith('blob:')) {
+      URL.revokeObjectURL(existing);
+    }
+  }
 
-          ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, outW, outH);
-          resolve(canvas.toDataURL('image/jpeg', 0.92));
+  function releaseCanvas(canvas) {
+    if (!canvas) return;
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+
+  async function decodeImageSource(file) {
+    // Prefer off-main-thread createImageBitmap (honors EXIF rotation automatically)
+    if (typeof window.createImageBitmap === 'function') {
+      try {
+        const bitmap = await window.createImageBitmap(file, { imageOrientation: 'from-image' });
+        return {
+          source: bitmap,
+          width: bitmap.width,
+          height: bitmap.height,
+          cleanup: () => {
+            if (typeof bitmap.close === 'function') bitmap.close();
+          },
         };
-        img.src = reader.result;
+      } catch (_) {
+        try {
+          const bitmap = await window.createImageBitmap(file);
+          return {
+            source: bitmap,
+            width: bitmap.width,
+            height: bitmap.height,
+            cleanup: () => {
+              if (typeof bitmap.close === 'function') bitmap.close();
+            },
+          };
+        } catch (__) {
+          // Fall through to URL.createObjectURL fallback
+        }
+      }
+    }
+
+    // Fallback: URL.createObjectURL + Image (avoids base64 FileReader memory spikes)
+    const tempUrl = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const elImg = new Image();
+        elImg.decoding = 'async';
+        elImg.onload = () => resolve(elImg);
+        elImg.onerror = () => reject(new Error('DECODE_FAILED'));
+        elImg.src = tempUrl;
+      });
+      return {
+        source: img,
+        width: img.naturalWidth || img.width,
+        height: img.naturalHeight || img.height,
+        cleanup: () => {
+          img.removeAttribute('src');
+          URL.revokeObjectURL(tempUrl);
+        },
       };
-      reader.readAsDataURL(file);
+    } catch (err) {
+      URL.revokeObjectURL(tempUrl);
+      throw err;
+    }
+  }
+
+  function canvasToJpegUrl(canvas, quality = POLAROID_JPEG_QUALITY) {
+    return new Promise((resolve, reject) => {
+      if (typeof canvas.toBlob === 'function') {
+        canvas.toBlob(
+          (blob) => {
+            if (blob) {
+              resolve(URL.createObjectURL(blob));
+              return;
+            }
+            try {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              reject(err);
+            }
+          },
+          'image/jpeg',
+          quality
+        );
+        return;
+      }
+      try {
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      } catch (err) {
+        reject(err);
+      }
     });
+  }
+
+  async function processPolaroidPhotoHD(file) {
+    if (!isLikelyImageFile(file)) {
+      const err = new Error('UNSUPPORTED_FORMAT');
+      err.code = 'UNSUPPORTED_FORMAT';
+      throw err;
+    }
+
+    const decoded = await decodeImageSource(file);
+    let canvas = null;
+    try {
+      const srcW = decoded.width;
+      const srcH = decoded.height;
+      if (!srcW || !srcH) {
+        const err = new Error('DECODE_FAILED');
+        err.code = 'DECODE_FAILED';
+        throw err;
+      }
+
+      // Downscale only if longest edge exceeds 1500px, preserving exact aspect ratio
+      const longestEdge = Math.max(srcW, srcH);
+      const scale = longestEdge > MAX_PHOTO_EDGE ? MAX_PHOTO_EDGE / longestEdge : 1;
+      const outW = Math.max(1, Math.round(srcW * scale));
+      const outH = Math.max(1, Math.round(srcH * scale));
+
+      canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(decoded.source, 0, 0, srcW, srcH, 0, 0, outW, outH);
+
+      // Release decoded bitmap / temp object URL before encoding to keep peak RAM low
+      decoded.cleanup();
+
+      return await canvasToJpegUrl(canvas, POLAROID_JPEG_QUALITY);
+    } catch (err) {
+      decoded.cleanup();
+      throw err;
+    } finally {
+      releaseCanvas(canvas);
+    }
+  }
+
+  async function cropUrlToExportDataURL(srcUrl, outW = EXPORT_CROP_W, outH = EXPORT_CROP_H) {
+    const img = await new Promise((resolve, reject) => {
+      const elImg = new Image();
+      elImg.onload = () => resolve(elImg);
+      elImg.onerror = () => reject(new Error('Export photo load failed'));
+      elImg.src = srcUrl;
+    });
+
+    const canvas = document.createElement('canvas');
+    try {
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      const srcW = img.naturalWidth || img.width;
+      const srcH = img.naturalHeight || img.height;
+      const srcRatio = srcW / srcH;
+      const dstRatio = outW / outH;
+      let sx = 0;
+      let sy = 0;
+      let sWidth = srcW;
+      let sHeight = srcH;
+
+      if (srcRatio > dstRatio) {
+        sWidth = srcH * dstRatio;
+        sx = (srcW - sWidth) / 2;
+      } else {
+        sHeight = srcW / dstRatio;
+        sy = (srcH - sHeight) / 2;
+      }
+
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 0, 0, outW, outH);
+      return canvas.toDataURL('image/jpeg', POLAROID_JPEG_QUALITY);
+    } finally {
+      img.removeAttribute('src');
+      releaseCanvas(canvas);
+    }
+  }
+
+  function setSlotLoading(slot, isLoading) {
+    const frame = el.polaroids[slot];
+    if (!frame) return;
+    const inner = frame.querySelector('.polaroid-inner');
+    if (!inner) return;
+
+    let overlay = document.getElementById(`polaroidLoading${slot}`);
+    if (isLoading) {
+      frame.classList.add('is-loading');
+      frame.dataset.loading = 'true';
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = `polaroidLoading${slot}`;
+        overlay.className = 'polaroid-loading export-hide';
+        overlay.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span><span>Loading HD...</span>';
+        inner.appendChild(overlay);
+      }
+      overlay.hidden = false;
+    } else {
+      frame.classList.remove('is-loading');
+      delete frame.dataset.loading;
+      if (overlay) overlay.hidden = true;
+    }
   }
 
   function syncPolaroidUI() {
@@ -1006,6 +1188,18 @@
       clone.setAttribute('data-theme', state.theme);
       clone.style.transform = 'none';
       clone.style.margin = '0';
+
+      // Center-cover crop aspect-preserved HD photos on the clone so html2canvas never stretches them
+      for (let i = 0; i < 4; i++) {
+        if (!state.photos[i]) continue;
+        const cloneImg = clone.querySelector(`#polaroidImg${i}`);
+        if (!cloneImg) continue;
+        try {
+          cloneImg.src = await cropUrlToExportDataURL(state.photos[i], EXPORT_CROP_W, EXPORT_CROP_H);
+        } catch (_) {
+          // Keep original src if export crop ever fails
+        }
+      }
 
       cloneHost.appendChild(clone);
       document.body.appendChild(cloneHost);
@@ -1187,6 +1381,10 @@
     state.song = '';
     state.movie = '';
     state.theme = 'midnight';
+    for (let i = 0; i < 4; i++) {
+      revokePhotoUrl(i);
+      setSlotLoading(i, false);
+    }
     state.photos = [null, null, null, null];
     state.isSharedView = false;
 
@@ -1335,7 +1533,10 @@
     // Polaroid click-to-upload & keyboard activation
     el.polaroids.forEach((frame) => {
       const slot = Number(frame.dataset.slot);
-      const triggerUpload = () => el.photoInputs[slot].click();
+      const triggerUpload = () => {
+        if (frame.dataset.loading === 'true') return;
+        el.photoInputs[slot].click();
+      };
 
       frame.addEventListener('click', (e) => {
         if (e.target.closest('.polaroid-clear')) return;
@@ -1354,6 +1555,7 @@
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const slot = Number(btn.dataset.clear);
+        revokePhotoUrl(slot);
         state.photos[slot] = null;
         el.photoInputs[slot].value = '';
         syncPolaroidUI();
@@ -1365,15 +1567,26 @@
         const file = input.files && input.files[0];
         if (!file) return;
         const slot = Number(input.dataset.slot);
+        setSlotLoading(slot, true);
+
+        // Yield a frame so "Loading HD..." paints immediately before decoding large camera files
+        await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+
         try {
-          const cropped = await cropImageToPolaroidDataURL(file, 456, 500);
-          state.photos[slot] = cropped;
+          const hdUrl = await processPolaroidPhotoHD(file);
+          revokePhotoUrl(slot);
+          state.photos[slot] = hdUrl;
           syncPolaroidUI();
-          showToast(`Memory #${slot + 1} added! 📸`);
+          showToast(`Memory #${slot + 1} added in HD! 📸`);
         } catch (err) {
           console.error(err);
-          showToast('Could not load that image. Please try another.');
+          if (err && err.code === 'UNSUPPORTED_FORMAT') {
+            showToast('Unsupported format. Please pick a JPG, PNG, or WebP photo.', 3400);
+          } else {
+            showToast("Couldn't decode this photo. Try a JPG, PNG, or WebP image.", 3400);
+          }
         } finally {
+          setSlotLoading(slot, false);
           input.value = '';
         }
       });

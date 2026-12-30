@@ -1579,6 +1579,41 @@ body {
   padding: 6px;
 }
 
+.polaroid-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(12, 8, 28, 0.82);
+  color: #fff6d9;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 6px;
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.2px solid rgba(255, 255, 255, 0.24);
+  border-top-color: var(--neon-cyan);
+  animation: spinLoader 0.72s linear infinite;
+}
+
+@keyframes spinLoader {
+  to { transform: rotate(360deg); }
+}
+
+.polaroid.is-loading {
+  pointer-events: none;
+}
+
 .polaroid-placeholder svg {
   width: 24px;
   height: 24px;
